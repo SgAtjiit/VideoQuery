@@ -1,6 +1,6 @@
-# 🎬 YouTube RAG AI Assistant & Automated Fact Checker
+# 🎥 VideoQuery: Conversational AI & Automated Fact Checker
 
-An enterprise-grade, microservice-decoupled Conversational AI platform that processes YouTube video transcripts, indexes them into a high-performance vector database using **Qdrant**, performs low-latency Conversational RAG with **Groq LLM** (`llama-3.3-70b-versatile`), and automatically extracts and verifies factual claims against live web evidence.
+An enterprise-grade, microservice-decoupled Conversational AI platform that processes video transcripts, indexes them into a high-performance vector database using **Qdrant**, performs low-latency Conversational RAG with **Groq LLM** (`llama-3.3-70b-versatile`), and automatically extracts and verifies factual claims against live web evidence.
 
 ---
 
@@ -47,7 +47,7 @@ An enterprise-grade, microservice-decoupled Conversational AI platform that proc
                └──────────┘  └──────────┘
 ```
 
-- 📹 **YouTube Transcript Fetching & AI Polishing**: Extracts raw captions via `youtube-transcript-api` and transforms broken speech into context-aware, structured text using **Groq LLM**.
+- 📹 **Video Transcript Fetching & AI Polishing**: Extracts raw captions via `youtube-transcript-api` and transforms broken speech into context-aware, structured text using **Groq LLM**.
 - ⚡ **Qdrant Vector Database Similarity Search**: Generates 384-dimensional embeddings via `sentence-transformers/all-MiniLM-L6-v2` and stores chunks under isolated namespace metadata payloads.
 - 💬 **Conversational RAG Q&A**: Employs modern LangChain Expression Language (LCEL) chains with conversation history and exact transcript segment citations.
 - 🔍 **Automated Multi-Source Fact Checker**: Identifies verifiable factual claims (metrics, statistics, scientific data) and cross-checks them against credible web evidence (**SerpAPI**, **Google Custom Search**, or free **Wikipedia** fallback).
@@ -58,7 +58,7 @@ An enterprise-grade, microservice-decoupled Conversational AI platform that proc
 ## 🏗️ Architecture Directory Structure
 
 ```
-YouTube-RAG-QA-Bot/
+VideoQuery/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
@@ -149,12 +149,12 @@ uv pip install -r pyproject.toml
 | `GROQ_API_KEY` | **Yes** | — | Groq Cloud API key for ultra-fast LLM inference |
 | `GROQ_MODEL` | No | `llama-3.3-70b-versatile` | Groq LLM model name |
 | `QDRANT_URL` | No | `http://localhost:6333` | Qdrant vector DB endpoint (in-memory fallback active if offline) |
-| `QDRANT_COLLECTION_NAME` | No | `youtube-qa-bot` | Qdrant collection name for vector indexes |
+| `QDRANT_COLLECTION_NAME` | No | `videoquery` | Qdrant collection name for vector indexes |
 | `SERPAPI_KEY` | No | — | SerpAPI key for Google Search fact checking |
 | `GOOGLE_SEARCH_API_KEY` | No | — | Google Custom Search API key |
 | `GOOGLE_SEARCH_ENGINE_ID` | No | — | Google Custom Search Engine ID (CX) |
 | `LANGCHAIN_API_KEY` | No | — | LangSmith API key for LLM observability & tracing |
-| `LANGCHAIN_PROJECT` | No | `youtube-qa-bot` | LangSmith project workspace name |
+| `LANGCHAIN_PROJECT` | No | `videoquery` | LangSmith project workspace name |
 | `LANGCHAIN_TRACING_V2` | No | `false` | Enable/disable LangSmith tracing |
 | `BACKEND_HOST` | No | `0.0.0.0` | FastAPI server host bind address |
 | `BACKEND_PORT` | No | `8000` | FastAPI server port number |

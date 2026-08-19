@@ -11,7 +11,7 @@ from backend.app.api.v1.router import api_router
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="Industry Standard Production API for YouTube RAG Q&A and Fact Checking",
+    description="Industry Standard Production API for VideoQuery RAG Q&A and Fact Checking",
     openapi_url=f"{settings.API_V1_STR}/openapi.json"
 )
 

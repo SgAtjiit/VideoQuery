@@ -5,8 +5,8 @@ from typing import List, Dict, Any
 
 # Page Configuration
 st.set_page_config(
-    page_title="YouTube Video Q&A Bot with Fact Checker",
-    page_icon="🎬",
+    page_title="VideoQuery - AI Video Q&A & Fact Checker",
+    page_icon="🎥",
     layout="wide"
 )
 
@@ -101,8 +101,8 @@ with st.sidebar:
         """)
 
 # Header
-st.markdown('<div class="main-header">🎬 YouTube Video Q&A Bot with Fact Checker</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-header">Industry-standard RAG microservices platform for extracting insights and verifying claims from YouTube videos.</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-header">🎥 VideoQuery - Conversational AI & Fact Checker</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub-header">Enterprise RAG microservices platform for extracting insights and verifying claims from video transcripts.</div>', unsafe_allow_html=True)
 
 # Main Navigation Tabs
 tab1, tab2, tab3 = st.tabs(["📺 Video Processing", "💬 Q&A Chat", "🔍 Source Finder & Fact Checker"])
@@ -116,7 +116,7 @@ with tab1:
         if not youtube_url:
             st.warning("Please enter a YouTube video URL.")
         else:
-            with st.spinner("Processing YouTube transcript, enhancing quality with AI, and indexing into Pinecone..."):
+            with st.spinner("Processing video transcript, enhancing quality with AI, and indexing into Qdrant..."):
                 try:
                     payload = {"url": youtube_url}
                     res = requests.post(f"{st.session_state.api_url}/process", json=payload, timeout=120)

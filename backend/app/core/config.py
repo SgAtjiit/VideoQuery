@@ -3,7 +3,7 @@ from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "YouTube RAG Q&A Bot API"
+    PROJECT_NAME: str = "VideoQuery API"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
 
@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     GROQ_API_KEY: Optional[str] = None
     GROQ_MODEL: str = "llama-3.3-70b-versatile"
     QDRANT_URL: str = "http://localhost:6333"
-    QDRANT_COLLECTION_NAME: str = "youtube-qa-bot"
+    QDRANT_COLLECTION_NAME: str = "videoquery"
 
     # Web Evidence Search APIs for Fact Checking
     GOOGLE_SEARCH_API_KEY: Optional[str] = None
@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     # LangSmith Observability
     LANGCHAIN_API_KEY: Optional[str] = None
-    LANGCHAIN_PROJECT: str = "youtube-qa-bot"
+    LANGCHAIN_PROJECT: str = "videoquery"
     LANGCHAIN_TRACING_V2: str = "false"
 
     # Server & Service Host Settings

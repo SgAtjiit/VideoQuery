@@ -1,7 +1,7 @@
 [project]
-name = "youtube-rag-qa-bot"
+name = "videoquery"
 version = "1.0.0"
-description = "YouTube RAG AI Assistant with Fact Checker (FastAPI + Streamlit Architecture)"
+description = "VideoQuery: Conversational AI & Automated Fact Checker for Video Transcripts (FastAPI + Streamlit Architecture)"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
